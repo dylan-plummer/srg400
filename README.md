@@ -1,12 +1,12 @@
 # Strongly regular graphs with parameters (400, 168, 68, 72)
 
-Graphs, code and a short note (`note/srg400.pdf`) for the results below (Dylan Plummer, 24 November 2026; updated 25 November 2026).
+Graphs, code and a short note (`note/srg400.pdf`) for the results below (Dylan Plummer, 24 November 2026; updated 25 and 30 November 2026).
 
 ## Results
 
 | parameters | status in Brouwer's table (checked 24 Nov 2026) | here |
 |---|---|---|
-| srg(400, 168, 68, 72) and complement (400, 231, 134, 132) | open (`?`, "pg(14,11,6)?") | about 5.3720 · 10^122 pairwise non-isomorphic graphs from twelve tilings (exact count in the note) |
+| srg(400, 168, 68, 72) and complement (400, 231, 134, 132) | open (`?`, "pg(14,11,6)?") | about 3.2232 · 10^123 pairwise non-isomorphic graphs from 24 tilings (exact count in the note) |
 | srg(400, 171, 74, 72) and complement (400, 228, 128, 132) | known (Kovaľ) | the same number, by a bijection with the degree-168 family |
 
 - **Construction.**
@@ -20,6 +20,8 @@ Graphs, code and a short note (`note/srg400.pdf`) for the results below (Dylan P
 - **Credit.** Anton Kovaľ's search ledger records the co-Hoffman–Singleton cell graph, the eight-point slab
   construction and signed T(5) components for this row. It left the free C5 × C5 case unresolved, and the three
   starters here realize that case.
+  The template (cell graph the complement of Hoffman–Singleton, components of T(5) or E8 type, E6 excluded) is
+  Kovaľ's, from 31 October 2026; tiling first and signing afterwards is ours.
 - **Lifting lemma (note, Lemma 1).**
   - Setting: any Hadamard fiber of order F, any signed tiles with two eigenvalues {ρ, σ}, and fibers that are either
     empty (c = 0) or complete (c = 1).
@@ -75,6 +77,10 @@ Graphs, code and a short note (`note/srg400.pdf`) for the results below (Dylan P
     companion computation.
 - **Independent check.** `covers/independent_covers.py` rebuilds all twelve covers from their base blocks, classifies
   them with nauty, finds P, and tests random members at both degrees, including the recovery of the 700 planes.
+
+## Hamilton cycles on a 25-point sheet (30 Nov 2026)
+
+Five of the 35 tiles can be retiled in exactly twelve ways, one for each undirected Hamilton cycle on five columns. Applied to the catalogued covers, this gives twelve further cover classes and approximately 2.686 × 10^123 additional graph classes at each degree. The graph-file audit reconstructs the covers after arbitrary vertex relabeling. [Proof, graph6 files and counts](retilings/RESULTS.txt)
 
 ## Other parameters
 

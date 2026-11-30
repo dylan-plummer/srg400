@@ -1,0 +1,193 @@
+Twelve further Hoffman–Singleton covers from Hamilton cycles of K5
+30 November 2026
+
+A transposition on one 25-point sheet gives twelve new isomorphism classes
+of edge decompositions of the Hoffman–Singleton complement into triangular
+graphs T(5). Each gives strongly regular graphs of both degrees 168 and
+171 on 400 vertices. In all they give approximately 2.686 x 10^123 further
+ordinary isomorphism classes at EACH degree, disjoint from every decoration
+of the twelve previously catalogued covers. Four new covers have group
+order 10, eight have order 20. The earlier cover groups had orders 50 and
+100. Brouwer's current table already records existence at both degrees.
+
+The concrete examples are in graphs/. Their full graph automorphism groups,
+all-pairs results and hashes are in audit.tsv. Counts are in counts.json.
+Two small examples to start with are sheet_00_plus_168.g6 and its reversible
+companion sheet_00_plus_171.g6. Both are asymmetric.
+
+1. The five tiles that can move
+
+Use the old base labels p=25s+5x+y for s in {0,1}, x,y in F5. Thirty
+tiles of each old cover stay in place. The other five are entirely on sheet
+s=1 for seed indices 0 through 5 and s=0 for indices 6 through 11.
+Their 150 edges join (x,y) to (u,v) precisely when x differs from u and
+
+                      (v-y) - a(u-x) belongs to {0,2,-2}.
+
+Here a=3 for seeds 1 through 5, and a=1 otherwise. This is checked from
+the three old starters. On this sheet write z=(y-ax)/2. The five points
+in each level z form K5. Between consecutive levels there is K5,5 minus
+the matching between equal columns. These are all the edges in the five
+tiles. Consequently any permutation of the five columns preserves their
+union, as does z -> -z. Applying these changes to these tiles alone keeps
+the 1,050-edge cover of the host intact. The representatives use the single
+transposition (3 4), the six even-numbered seeds, and either sign of z.
+
+2. Why there are exactly twelve ways to fill the sheet
+
+Orient the cycle of levels. Choose any undirected Hamilton cycle C in K5
+on the columns. The tile on levels z,z+1 uses C on the first level and its
+complement on the second, together with all twenty available cross edges.
+This is T(5), the line graph of K5. If the columns in C-order are c_i, map
+the lower point c_i to the edge {i,i+1} of K5 and the upper point c_i to
+{i+2,i+4}, with indices modulo five. These are the ten different edges.
+Exactly the five matched pairs of lower and upper edges are disjoint.
+This tiles the sheet and gives (5-1)!/2 = 12 distinct edge decompositions.
+
+More generally let L be a finite simple triangle-free graph of levels.
+Place K5 at each level. Across every edge of L insert K5,5 minus any
+chosen perfect matching. This graph has a T(5) edge decomposition exactly
+when every component of L is a cycle and its matching permutation around
+the cycle preserves an undirected Hamilton cycle of K5. The numbers of
+choices multiply across components.
+
+To prove necessity, the four edges incident with one symbol of K5 form
+a four-clique in T(5). Each of the five such stars meets one level or two
+adjacent levels. Their five level sets intersect pairwise because every
+two stars have a common vertex. In a triangle-free graph a pairwise
+intersecting family of singletons and edges has a common level z. A level
+away from z appearing in the tile requires at least two stars there.
+Stars used at different such levels are disjoint as sets of symbols. If
+two such levels appear, together they contain at most binom(2,2)+binom(3,2)
+= 4 vertices of the tile, leaving at least six at z. There are only five
+places there. Every T(5) therefore fills two adjacent levels.
+
+It has 30 edges and clique number four. On five vertices of each level it
+has at most nine edges, so it uses at least twelve of the twenty cross
+edges. At most one tile fits over the same level pair. Every cross edge
+must be covered, so the unique tile there uses all twenty. At each point
+four of its six neighbors are across the levels, leaving two inside.
+These internal edges form a 5-cycle on each side. Each incident level edge
+thus uses five of a level's ten internal edges, forcing degree two in L.
+
+In the underlying K5 of a tile, the five edges representing its lower
+points form a pentagon: their line graph is a 5-cycle. The remaining edges
+form its complementary pentagon. The unmatched cross neighbor is the
+unique disjoint edge on the other side. The explicit labeling above
+therefore forces the upper internal cycle to be the complement of the
+transported lower cycle. At the next tile the lower cycle must again be
+the transported original cycle. Going around a component proves the stated
+criterion and gives sufficiency by constructing the tiles in order.
+
+On a labeled starting level the identity permutation fixes twelve cycles,
+a 5-cycle fixes two, and a double transposition fixes four. Other types
+fix none. The stabilizer of one cycle is a dihedral group of order ten.
+The actual sheet has identity permutation around the cycle. local.py
+independently counts its twelve decompositions by enumerating T(5) copies
+through uncovered edges, and checks the fixed-cycle counts.
+
+3. The graphs and their ordinary isomorphism classes
+
+Each point p is replaced by F2^3. Assign the seven nontrivial characters,
+with arbitrary signs, to its seven incident tiles. On each tile sign the
+edges using the off-diagonal entries of X=2I-D^t D, where D is an oriented
+vertex-edge incidence matrix of K5. Join (p,x),(q,y) exactly when pq is a
+tile edge and the two assigned character values multiply to its sign.
+
+The fiber constants see four times the Hoffman–Singleton complement.
+The remaining seven coordinates at each point split across tiles, seeing
+4X on each. This gives degree 168 and restricted eigenvalues 8 and -12,
+hence parameters (400,168,68,72). Each new cover has a unique parallel
+class of five tiles whose supports partition the points. Reversing the
+sign on tiles outside that class and filling each fiber with two K4s
+according to its parallel-class character gives restricted eigenvalues
+11 and -9 and parameters (400,171,74,72). These are the original lifting
+and companion constructions. Anton Kovaľ's ledger supplied the co-HS
+base, eight-point slab and signed T(5) framework used in the original work.
+
+For each of the twelve old covers we tested its twelve local retile choices.
+Each seed reaches four ordinary cover classes, of which two are old. Across
+the seeds there are 24 cover classes, including twelve new. Nauty compares
+the colored incidence graph of points, tiles and K5 stars. A second encoding
+uses points, tiles and the 1,050 edges, with Bliss, reconstructed from the
+ordinary graph6s after permuting all 400 vertices.
+
+The universal fiber-recognition test of ../family/structure.py succeeds for
+all twelve new covers at both degrees. For any two or four base points
+appearing an odd number of times in four candidate rows, some target fiber
+has one or two distinct surviving character coefficients, excluding zero
+sum. All 1,750 supports formed by four ports at one point are distinct,
+excluding cancellation of pairs from two different fibers. Therefore
+the only four-row zero sums are the 700 affine planes within fibers. Use
+A at degree 168 and A+I at degree 171. These planes recover the fibers.
+The six adjacent blocks inducing any one character partition recover that
+port and joining ports along common edges recovers the original tiles.
+Consequently the twelve families are pairwise disjoint and separate from
+every decoration of all twelve old covers. The parallel class is intrinsic,
+so the degree-changing operation commutes with isomorphism in each direction.
+
+For completeness, each fiber has 480 local affine simplex-code states up
+to vertex permutations. The even point-tile incidence kernel of each new
+cover has no nonzero tile set meeting every point in zero or four flags.
+Thus simultaneous sign flips on tiles act freely on the product of local
+states. There are 480^50 / 2^35 assignments before dividing by the cover
+group. Orbit size alone gives the lower bound (4/10+8/20) 480^50 / 2^35
+on the additional isomorphism classes at either degree. The exact count
+uses the existing signed Burnside computation on the new incidence actions.
+counts.json lists every conjugacy class size and fixed count for replay.
+The exact sum per degree is
+
+2685975256187399549824496047047458883655303477285267118925645401893456165881871442136897196083746839141746103817531817984000.
+
+The ordinary audit verifies every degree and all 79,800 distinct pairs for
+each of the 24 files, and recovers each companion in both directions. At
+degree 171 precisely 100 of the 700 zero quadruples are cliques throughout
+these families. The two published Kovaľ comparison files, the three
+rectangle representatives, the 61 paired representatives and the four
+archived Kharaghani files all differ on the pair of quadruple counts.
+One paired example also has 700 zero quadruples, but none of them is a
+clique. archives.tsv records all the comparisons.
+
+4. Which other parameters can use only T(5) tiles?
+
+In the original real Hadamard lift with a uniform choice of independent
+or complete fibers, the 400/168 row is the only connected noncomplete
+output obtainable using only signed T(5) tiles of type {2,-3}, at any
+order. The separate mixed-sign companion construction above has additional
+internal edges.
+
+Write F>1 for the slab size. Each base point is on F-1 tiles of degree six,
+so the connected base has k=6(F-1). For independent fibers its restricted
+base eigenvalues must belong to {2,-3}. A connected complete base has
+restricted eigenvalue -1, so both roots are present. Thus mu=k-6 and
+lambda=mu-1. At F=2, mu=0 precludes a connected noncomplete base. Otherwise
+the parameter equation gives v=mu+13+36/mu. Integrality requires F-2 to
+divide 6. Among F=3,4,5,8 only 4 and 8 admit a real Hadamard matrix.
+At F=4 the multiplicity of eigenvalue 2 would be (3*27-18)/5=63/5.
+At F=8 the base parameters are exactly (50,42,35,36).
+
+For complete fibers the base roots must belong to {0,-5}. Both occur
+for the same reason. Since mu=k, nonadjacency is an equivalence relation
+after adding the diagonal, yielding a complete multipartite graph with
+parts of size five. Its order k+5 is odd. The real Hadamard order F>1 is
+even, so the total number of flags (k+5)(F-1) is odd. Every T(5) contributes
+ten flags. This excludes the entire branch. In particular, changing the
+Hamilton cycles alone cannot transfer this lift to the open 400/147 row,
+whose corresponding tile spectrum is {4,-6}.
+
+5. Replay
+
+In the srg environment, from this directory:
+
+    python -B sheet.py 0 1 168 > /tmp/sheet_00_plus_168.g6
+    cmp /tmp/sheet_00_plus_168.g6 graphs/sheet_00_plus_168.g6
+    python -B local.py
+    python -B census.py
+    python -B audit.py
+    python -B audit.py ../..
+
+The last command uses the wider campaign archive. The constructor itself
+uses only the standard library and the earlier seed file in this repository.
+The census and graph-file audit use pynauty and python-igraph/Bliss.
+Brouwer's table: https://aeb.win.tue.nl/graphs/srg/srgtab351-400.html
+Earlier signed covers and the original degree transfer: ../covers/RESULTS.txt
