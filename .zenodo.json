@@ -1,0 +1,11 @@
+{
+  "title": "Strongly regular graphs with parameters (400,168,68,72)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Note, graphs and code: about 3.22 x 10^123 pairwise non-isomorphic strongly regular graphs with parameters (400,168,68,72), an open row of Brouwer's table, from 24 tilings of a co-Hoffman-Singleton cell graph (template of A. Kovaľ) and their signings; the same count for (400,171,74,72).",
+  "creators": [
+    {"name": "Plummer, Dylan", "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA", "orcid": "0000-0002-8901-5369"}
+  ],
+  "keywords": ["strongly regular graph", "Hoffman-Singleton graph", "switching", "graph6"],
+  "license": "cc-by-4.0"
+}
